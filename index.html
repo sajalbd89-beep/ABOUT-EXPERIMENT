@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sazal's Universe</title>
+    <!-- Google Fonts & FontAwesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --bg-dark: #060b19;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-glow: rgba(0, 242, 254, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(0, 242, 254, 0.05) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(79, 172, 254, 0.05) 0px, transparent 50%);
+        }
+
+        /* 1. Splash Screen / Get Started Section */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #030712;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: all 1s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-100vh);
+        }
+
+        .welcome-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            text-align: center;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .start-btn {
+            font-family: 'Orbitron', sans-serif;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px var(--border-glow);
+        }
+
+        .start-btn:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #000;
+            box-shadow: 0 0 30px var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* 2. Main Content Layout */
+        #main-content {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 1s ease 0.5s;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        #main-content.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        /* Grid System */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .card p, .card li {
+            color: #a0aec0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card li i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        /* Photo Gallery Section */
+        .gallery-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gallery-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 200px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1) rotate(1deg);
+            filter: brightness(0.8);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-item:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(0.98); opacity: 0.9; }
+            100% { transform: scale(1.02); opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 2rem;
+            color: #4a5568;
+            font-size: 0.85rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ENTRY / SPLASH SCREEN -->
+    <div id="splash-screen">
+        <div class="welcome-text">SAZAL'S COGNITIVE SPACE</div>
+        <button class="start-btn" onclick="initiateSystem()">KNOW ABOUT SAZAL <i class="fas fa-terminal"></i></button>
+    </div>
+
+    <!-- 2. MAIN HUB CONTENT -->
+    <div id="main-content">
+        <header>
+            <h1><i class="fas fa-shield-halved"></i> Rashedul Islam Sazal</h1>
+            <p style="color: #718096; margin-top: 0.5rem; letter-spacing: 1px;">SYSTEMS CORE & APPLIED SOFTWARE ARCHITECTURE</p>
+        </header>
+
+        <div class="grid-container">
+            <!-- Card 1: About Core -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                <h2>Current Matrix</h2>
+                <p>Undergraduate student immersion in <strong>Computer Software Engineering</strong> at <strong>Konkuk University</strong>. Constantly experimenting with web architectures, deployment matrices, and automated platforms.</p>
+            </div>
+
+            <!-- Card 2: Core Achievements -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                <h2>Milestones & Deployments</h2>
+                <ul>
+                    <li><i class="fas fa-circle-nodes"></i> Architected the automated IELTS Master engine</li>
+                    <li><i class="fas fa-circle-nodes"></i> Academic systems workload - 17 credits benchmark</li>
+                    <li><i class="fas fa-circle-nodes"></i> Engineered modern responsive interactive interfaces</li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Technology Stack -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                <h2>Tech Core Spectrum</h2>
+                <ul>
+                    <li><i class="fab fa-html5"></i> Advanced Semantic HTML5 & CSS Grid/Flex</li>
+                    <li><i class="fab fa-js"></i> Dynamic Vanilla Scripting & Async Logic</li>
+                    <li><i class="fab fa-git-alt"></i> Distributed Version Control (GitHub Cloud Pages)</li>
+                    <li><i class="fas fa-robot"></i> Prompt Engineering & AI Model Integration</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. PHOTO EXPERIMENT GALLERY -->
+        <div class="gallery-section">
+            <h2><i class="fas fa-images"></i> Visual Repositories</h2>
+            <div class="photo-grid">
+                <!-- Photo 1 -->
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=500&q=80" alt="Tech 1">
+                    <div class="photo-overlay">Software Lab Setup</div>
+                </div>
+                <!-- Photo 2 -->
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80" alt="Tech 2">
+                    <div class="photo-overlay">Algorithm Development</div>
+                </div>
+                <!-- Photo 3 -->
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80" alt="Tech 3">
+                    <div class="photo-overlay">Cyber Architecture</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2026 SAZAL // REPOSITORY: EXPERIMENT // SYSTEM STATUS: ACTIVE
+        </footer>
+    </div>
+
+    <!-- 4. SYSTEM JAVASCRIPT ANIMATION TRIGGER -->
+    <script>
+        function initiateSystem() {
+            const splash = document.getElementById('splash-screen');
+            const main = document.getElementById('main-content');
+            
+            // Trigger smooth transition out for splash
+            splash.classList.add('hidden');
+            
+            // Trigger smooth fade-in for main content
+            setTimeout(() => {
+                main.classList.add('visible');
+            }, 400);
+        }
+    </script>
+</body>
+</html>
